@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09051c"><title>MehVibe Studio V6</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#35106c,transparent 38%),linear-gradient(145deg,#080519,#100923 60%,#090515);color:#fff;font-family:system-ui,sans-serif}.app{max-width:520px;margin:auto;padding:18px 16px 100px}
+header{display:flex;align-items:center;gap:12px;margin:10px 0 22px}.logo{width:62px;height:62px;border:2px solid #f7cf67;border-radius:20px;display:grid;place-items:center;color:#f7cf67;font:bold 38px Georgia;box-shadow:0 0 22px #a84bff66}.brand{font:27px Georgia;color:#ffe7a0}.brand small{display:block;font:14px system-ui;letter-spacing:4px;color:white;margin-top:5px}.tag{font:italic 12px Georgia;color:#d8cde8;margin-top:6px}
+.hero{border:1px solid #8053bd;border-radius:22px;background:linear-gradient(125deg,#26114c,#121027 58%,#57321b);min-height:160px;display:flex;align-items:end;padding:18px}.hero h1{font-size:24px;line-height:1.2;margin:0}.hero p{color:#e4d8f6;font-size:13px;margin-bottom:0}.panel{margin-top:20px;padding:17px;border:1px solid #a77a45;border-radius:22px;background:linear-gradient(145deg,#21172f,#151126)}
+label{display:block;font-weight:650;margin-bottom:10px}textarea,select{width:100%;border:1px solid #55436e;border-radius:14px;background:#211b32;color:white;padding:14px;font:inherit}textarea{min-height:104px}.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}.control{background:#1c172b;border:1px solid #5e4a77;border-radius:15px;padding:10px}.control label{font-size:12px;color:#bcb3d5}.control select{padding:8px 4px;border:0;background:#29203d;font-size:13px}
+button{border:0;border-radius:16px;padding:14px;background:linear-gradient(100deg,#a832ff,#6410d8);color:white;font-size:15px;font-weight:700;cursor:pointer}button.primary{width:100%;margin-top:18px;padding:17px;font-size:17px}button.secondary{background:#29203d;border:1px solid #665080;margin-top:12px}#status{min-height:30px;color:#f5d98d;font-size:13px;margin-top:13px}.preview{display:none;margin-top:14px;padding:14px;border:1px solid #8d6ab8;border-radius:16px;background:linear-gradient(135deg,#201044,#101426)}.preview.show{display:block}.art{height:130px;border-radius:12px;background:radial-gradient(circle at 70% 25%,#f9d98b88,transparent 20%),linear-gradient(145deg,#3e2671,#17284b 55%,#9a5d35);display:grid;place-items:center;font-size:48px}.preview h3{color:#ffe5a0}.muted{font-size:13px;color:#d8cde8;line-height:1.5;overflow-wrap:anywhere}.notice{font-size:12px;color:#bdb2d1;line-height:1.5;margin-top:14px}.modebar{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 15px}.modebar button{background:#211a33;border:1px solid #5e4a77;color:#d8cde8;padding:11px 8px;font-size:13px}.modebar button.selected{background:linear-gradient(100deg,#7130a8,#42128d);border-color:#c18bff;color:#fff}.uploadbox{display:none;margin-top:13px;padding:12px;border:1px dashed #8d6ab8;border-radius:14px}.uploadbox.show{display:block}.uploadbox input{width:100%;color:#e9def8;font-size:13px}.uploadbox img{display:none;width:100%;max-height:230px;object-fit:contain;margin-top:12px;border-radius:12px;background:#0b0818}.api-note{padding:12px;border-radius:12px;background:#251b35;border:1px solid #684d83;color:#e2d5f4;font-size:12px;line-height:1.5;margin-top:12px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0d0920f5;border-top:1px solid #45335e;display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}nav button{background:transparent;border:0;color:#bdb1d5;padding:4px 9px;font-size:12px;font-weight:500}nav button.active{color:#f4c95d}nav b{display:block;font-size:20px;margin-bottom:3px}
+.item{padding:14px;border:1px solid #5e4a77;border-radius:15px;background:#1c172b;margin:10px 0}.item h3{margin:10px 0 6px;color:#ffe5a0;font-size:16px}.item p{margin:0;color:#d8cde8;font-size:13px;line-height:1.45}.item button{margin-top:10px;width:100%}.thumb{height:124px;border-radius:12px;display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid #8064a9}.thumb .emoji{font-size:52px;filter:drop-shadow(0 5px 8px #09051599)}.thumb:after{content:"";position:absolute;inset:auto 0 0;height:35%;background:linear-gradient(transparent,#09051588)}.thumb.lion{background:radial-gradient(circle at 72% 22%,#f8dc8b99,transparent 18%),linear-gradient(140deg,#244c37,#15324b 55%,#8a6137)}.thumb.castle{background:radial-gradient(circle at 75% 18%,#ffe0a4aa,transparent 19%),linear-gradient(145deg,#39266f,#394c80 55%,#b76c52)}.thumb.cartoon{background:radial-gradient(circle at 70% 22%,#fff2a4aa,transparent 20%),linear-gradient(135deg,#e58caa,#6a8bd5 55%,#6cbb9c)}.thumb.city{background:radial-gradient(circle at 75% 15%,#b7a6ff88,transparent 20%),linear-gradient(135deg,#171d4a,#442a70 55%,#bd5c83)}.thumb.generic{background:linear-gradient(135deg,#30205b,#182b49,#86553d)}.item button.delete{background:#3a1b32;border:1px solid #9b496f;color:#ffd5e4}.empty{text-align:center;padding:30px 12px;color:#c9bddb}
+@media(max-width:370px){.controls{grid-template-columns:1fr}.brand{font-size:23px}}
+</style></head>
+<body><main class="app">
+<header><div class="logo">M</div><div><div class="brand">MehVibe <small>STUDIO</small></div><div class="tag">Create Your Imagination</div></div></header>
+<section id="home" class="view">
+<div class="hero"><div><h1>Turn Ideas Into Stunning Videos</h1><p>Your creative space starts here</p></div></div>
+<section class="panel"><div class="modebar"><button type="button" class="selected" id="textMode">Text to Video</button><button type="button" id="imageMode">Image to Video</button></div><label for="prompt">✎ &nbsp; Describe Your Video</label><textarea id="prompt" placeholder="e.g. A lion walking in a beautiful forest..."></textarea><div class="uploadbox" id="uploadBox"><label for="sourceImage">Choose a photo to animate</label><input id="sourceImage" type="file" accept="image/*"><img id="imagePreview" alt="Selected image preview"><p class="notice">Your selected photo is previewed on this device. It is not uploaded to an AI service yet.</p></div>
+<div class="controls"><div class="control"><label for="style">Style</label><select id="style"><option>Realistic</option><option>Cinematic</option><option>Cartoon</option><option>Fantasy</option></select></div><div class="control"><label for="duration">Duration</label><select id="duration"><option>10 seconds</option><option>5 seconds</option><option>15 seconds</option></select></div><div class="control"><label for="ratio">Ratio</label><select id="ratio"><option>16:9</option><option>9:16</option><option>1:1</option></select></div></div>
+<button class="primary" id="generate">✦ &nbsp; Create Demo Preview &nbsp; ›</button><div id="status"></div>
+<div class="preview" id="preview"><div class="art">🎬</div><h3>Demo preview prepared</h3><p class="muted" id="previewPrompt"></p><p class="muted" id="previewSettings"></p><p class="muted">This is a demo card, not a generated video file.</p></div>
+<div class="api-note" id="modeNotice">Text-to-Video demo mode. Real AI generation is not connected yet.</div><p class="notice">V6 prepares the Text-to-Video and Image-to-Video interface. Real generation requires a secure backend and an AI video provider connection.</p></section></section>
+<section id="videos" class="view" hidden><div class="hero"><div><h1>My Videos</h1><p>Your saved demo ideas appear here</p></div></div><section class="panel"><button class="secondary" id="clearVideos" style="width:100%;margin:0 0 12px">Clear All Saved Ideas</button><div id="videoList"></div></section></section>
+<section id="templates" class="view" hidden><div class="hero"><div><h1>Video Templates</h1><p>Choose an idea to start creating</p></div></div><section class="panel" id="templateList"></section></section>
+<section id="profile" class="view" hidden><div class="hero"><div><h1>Your Studio</h1><p>MehVibe Studio • Create Your Imagination</p></div></div><section class="panel"><h3 style="color:#ffe5a0">Demo profile</h3><p class="muted">This is a local prototype. No account or personal details are needed for this demo.</p><p class="muted">Version 6 • Text-to-Video interface, Image-to-Video photo preview, My Videos, Templates and Profile.</p></section></section>
+</main>
+<nav><button class="active" data-view="home"><b>⌂</b>Home</button><button data-view="videos"><b>▷</b>My Videos</button><button data-view="templates"><b>▦</b>Templates</button><button data-view="profile"><b>♙</b>Profile</button></nav>
+<script>
+const $=id=>document.getElementById(id);
+let creationMode='text';
+$('textMode').addEventListener('click',()=>setMode('text'));
+$('imageMode').addEventListener('click',()=>setMode('image'));
+function setMode(mode){
+  creationMode=mode;
+  $('textMode').classList.toggle('selected',mode==='text');
+  $('imageMode').classList.toggle('selected',mode==='image');
+  $('uploadBox').classList.toggle('show',mode==='image');
+  $('modeNotice').textContent=mode==='image'
+    ? 'Image-to-Video mode selected. Choose a photo to preview it. AI animation is not connected yet.'
+    : 'Text-to-Video demo mode. Real AI generation is not connected yet.';
+}
+$('sourceImage').addEventListener('change',()=>{
+  const file=$('sourceImage').files && $('sourceImage').files[0];
+  const img=$('imagePreview');
+  if(!file){img.removeAttribute('src');img.style.display='none';return;}
+  if(!file.type.startsWith('image/')){ $('modeNotice').textContent='Please choose an image file.'; return; }
+  const reader=new FileReader();
+  reader.onload=()=>{img.src=reader.result;img.style.display='block';};
+  reader.readAsDataURL(file);
+});
+const templates=[
+{title:'Lion in a Green Forest',prompt:'A majestic lion walking slowly through a lush green forest, soft sunlight filtering through the trees, cinematic camera movement.',style:'Realistic'},
+{title:'Magical Castle',prompt:'A beautiful fantasy castle on a mountain at sunset, glowing windows, soft clouds and a sweeping cinematic view.',style:'Fantasy'},
+{title:'Cute Cartoon Adventure',prompt:'A cheerful little cartoon fox exploring a colorful magical garden, playful movement and bright storybook scenery.',style:'Cartoon'},
+{title:'Cinematic City Night',prompt:'A cinematic view of a futuristic city at night, glowing signs, reflections on wet streets and a slow camera glide.',style:'Cinematic'}
+];
+let saved=[];
+try{saved=JSON.parse(localStorage.getItem('mehvibe_demo_ideas')||'[]')}catch(e){saved=[]}
+function ideaKey(v){return [v.prompt||'',v.style||'',v.duration||'',v.ratio||''].join('||').trim().toLowerCase();}
+function makeThumb(text){const s=(text||'').toLowerCase();let kind='generic',emoji='✨';if(s.includes('lion')){kind='lion';emoji='🦁'}else if(s.includes('castle')){kind='castle';emoji='🏰'}else if(s.includes('cartoon')||s.includes('fox')||s.includes('garden')){kind='cartoon';emoji='🦊'}else if(s.includes('city')||s.includes('night')){kind='city';emoji='🌃'}const el=document.createElement('div');el.className='thumb '+kind;const icon=document.createElement('span');icon.className='emoji';icon.textContent=emoji;el.append(icon);return el;}
+function removeDuplicates(){const seen=new Set();saved=saved.filter(v=>{const k=ideaKey(v);if(seen.has(k))return false;seen.add(k);return true;});persistIdeas();}
+function persistIdeas(){try{localStorage.setItem('mehvibe_demo_ideas',JSON.stringify(saved));}catch(e){}}
+removeDuplicates();
+function renderVideos(){const box=$('videoList');if(!saved.length){box.innerHTML='<div class="empty">🎞️<br><br>No saved demo ideas yet.<br>Create a demo preview on Home to see it here.</div>';return;}box.innerHTML='';saved.slice().reverse().forEach((v)=>{const el=document.createElement('div');el.className='item';const h=document.createElement('h3');h.textContent=v.title||'Demo idea';const p=document.createElement('p');p.textContent=v.prompt;const meta=document.createElement('p');meta.textContent=v.style+' • '+v.duration+' • '+v.ratio;const del=document.createElement('button');del.className='delete';del.textContent='Delete this idea';del.addEventListener('click',()=>{const key=ideaKey(v);saved=saved.filter(x=>ideaKey(x)!==key);persistIdeas();renderVideos();});el.append(makeThumb((v.title||'')+' '+(v.prompt||'')),h,p,meta,del);box.append(el);});}
+$('clearVideos').addEventListener('click',()=>{if(!saved.length){renderVideos();return;}saved=[];persistIdeas();renderVideos();});
+function renderTemplates(){const box=$('templateList');box.innerHTML='';templates.forEach(t=>{const el=document.createElement('div');el.className='item';const h=document.createElement('h3');h.textContent=t.title;const p=document.createElement('p');p.textContent=t.prompt;const b=document.createElement('button');b.textContent='Use this template';b.onclick=()=>{ $('prompt').value=t.prompt;$('style').value=t.style;showView('home');$('prompt').focus();};el.append(makeThumb(t.title+' '+t.prompt),h,p,b);box.append(el);});}
+function showView(name){document.querySelectorAll('.view').forEach(v=>v.hidden=true);$(name).hidden=false;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));if(name==='videos')renderVideos();if(name==='templates')renderTemplates();}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+$('generate').addEventListener('click',()=>{const prompt=$('prompt').value.trim();if(!prompt){$('status').textContent='Please write a description first.';$('prompt').focus();return;}const v={title:prompt.length>34?prompt.slice(0,34)+'…':prompt,prompt,style:$('style').value,duration:$('duration').value,ratio:$('ratio').value};const duplicate=saved.some(x=>ideaKey(x)===ideaKey(v));if(!duplicate){saved.push(v);persistIdeas();$('status').textContent='Demo idea saved! Open My Videos to see it.';}else{$('status').textContent='This same idea is already saved in My Videos.';}$('previewPrompt').textContent=(creationMode==='image'?'Image-to-Video idea: ':'Your idea: ')+prompt;$('previewSettings').textContent='Style: '+v.style+' • Duration: '+v.duration+' • Ratio: '+v.ratio;$('status').textContent='Demo idea saved! Open My Videos to see it.';$('preview').classList.add('show');});
+renderVideos();renderTemplates();
+</script></body></html>
